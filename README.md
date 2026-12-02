@@ -24,7 +24,7 @@ SerbisyoDali provides information only. It does not determine eligibility, appro
 **macOS / Linux**
 
 ```bash
-cd SerbisyoDali
+cd DS170_FINALPROJECT
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 **Windows (PowerShell)**
 
 ```powershell
-cd SerbisyoDali
+cd DS170_FINALPROJECT
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
