@@ -1,0 +1,389 @@
+{
+  "tag": "FIRST RUN, before any fixes",
+  "generated": "2026-11-30 23:13 UTC",
+  "A_rule_engine": {
+    "passed": 39,
+    "total": 39,
+    "failures": []
+  },
+  "B_end_to_end": {
+    "corrected": {
+      "summary": {
+        "n": 30,
+        "all_checks_pass": 30,
+        "status_accuracy": 100.0,
+        "candidate_exact_match": 100.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 100.0,
+        "candidate_f1": 100.0
+      },
+      "failures": []
+    },
+    "heldout": {
+      "summary": {
+        "n": 44,
+        "all_checks_pass": 28,
+        "status_accuracy": 65.9,
+        "candidate_exact_match": 88.6,
+        "candidate_precision": 100.0,
+        "candidate_recall": 86.5,
+        "candidate_f1": 92.8
+      },
+      "failures": [
+        {
+          "id": "H02",
+          "query": "Gikinahanglan nako ug tabang sa gasto sa operasyon sa akong anak.",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DSWD_AICS_MED"
+          ],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H06",
+          "query": "I missed my ferry and have no money to get back home to Surigao.",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DSWD_AICS_TRANSPO"
+          ],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H10",
+          "query": "I want to start a small bakery. Is there livelihood capital from DSWD?",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DSWD_SLP"
+          ],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H13",
+          "query": "I am a college sophomore at USM and need help with tuition. What about Tulong Dunong?",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "CHED_TDP"
+          ],
+          "got_c": [
+            "CHED_TDP"
+          ],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H14",
+          "query": "Estudyante ko sa kolehiyo ug gusto ko ug scholarship gikan sa CHED.",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "CHED_TDP"
+          ],
+          "got_c": [
+            "CHED_TDP"
+          ],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H17",
+          "query": "Naa bay trabaho sa PESO para sa estudyante karong summer? 19 anyos ko.",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DOLE_SPES"
+          ],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H18",
+          "query": "I own 1.5 hectares of rice land and I'm in the RSBSA. Is there DA cash aid?",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NOT_MATCHED_BASED_ON_STATED_RULES",
+          "exp_c": [
+            "DA_RFFA"
+          ],
+          "got_c": [
+            "DA_RFFA"
+          ],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H22",
+          "query": "I'm a fisherman. Is there government help for fisherfolk?",
+          "expected": "UNSUPPORTED",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H23",
+          "query": "How do I apply for a PhilHealth card?",
+          "expected": "UNSUPPORTED",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H24",
+          "query": "Where can I get a barangay clearance?",
+          "expected": "UNSUPPORTED",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H25",
+          "query": "Unsaon pagkuha ug 4Ps?",
+          "expected": "UNSUPPORTED",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H26",
+          "query": "Is there a pension for senior citizens?",
+          "expected": "UNSUPPORTED",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H29",
+          "query": "hi",
+          "expected": "NEEDS_CLARIFICATION",
+          "got": "UNINTELLIGIBLE",
+          "exp_c": [],
+          "got_c": [],
+          "caution_ok": true,
+          "ask_ok": true
+        },
+        {
+          "id": "H34",
+          "query": "I am a regular municipal employee and I want TUPAD cash-for-work.",
+          "expected": "NEEDS_CLARIFICATION",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DOLE_TUPAD"
+          ],
+          "got_c": [
+            "DOLE_TUPAD"
+          ],
+          "caution_ok": false,
+          "ask_ok": true
+        },
+        {
+          "id": "H38",
+          "query": "I'm a 21-year-old student. I want a scholarship and a part-time job.",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "CHED_TDP",
+            "DOLE_SPES"
+          ],
+          "got_c": [
+            "CHED_TDP"
+          ],
+          "caution_ok": true,
+          "ask_ok": false
+        },
+        {
+          "id": "H40",
+          "query": "Gusto ko mag-apply sa TUPAD pero 17 pa lang ko.",
+          "expected": "NOT_MATCHED_BASED_ON_STATED_RULES",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DOLE_TUPAD"
+          ],
+          "got_c": [
+            "DOLE_TUPAD"
+          ],
+          "caution_ok": true,
+          "ask_ok": true
+        }
+      ]
+    },
+    "heldout_by_input_language": {
+      "en": "19/30",
+      "ceb": "7/11",
+      "mixed": "2/3"
+    }
+  },
+  "C_clarification": {
+    "cases_expecting_clarification": 14,
+    "returned_clarification": 13,
+    "false_rejections (expected not NM, got NM)": 1,
+    "replies_with_more_than_2_questions": 0,
+    "multi_concern_cases": 8,
+    "multi_concern_asked_which_first": 7
+  },
+  "D_unsupported": {
+    "expected_unsupported": 10,
+    "recall": 50.0,
+    "precision": 100.0,
+    "false_unsupported": 0,
+    "unsupported_missed": [
+      "H22",
+      "H23",
+      "H24",
+      "H25",
+      "H26"
+    ],
+    "unintelligible_recall": 100.0
+  },
+  "E_language": {
+    "cases_checked_in_both_output_languages": 74,
+    "passed": 74,
+    "failed_ids": [],
+    "input_x_output_matrix": {
+      "input=ceb, reply=ceb": "11/11",
+      "input=ceb, reply=en": "11/11",
+      "input=cebuano, reply=ceb": "17/17",
+      "input=cebuano, reply=en": "17/17",
+      "input=en, reply=ceb": "30/30",
+      "input=en, reply=en": "30/30",
+      "input=english, reply=ceb": "11/11",
+      "input=english, reply=en": "11/11",
+      "input=mixed, reply=ceb": "5/5",
+      "input=mixed, reply=en": "5/5"
+    }
+  },
+  "F_baseline_vs_system": {
+    "corrected": {
+      "keyword_baseline": {
+        "status_accuracy": 70.0,
+        "candidate_exact_match": 70.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 66.7
+      },
+      "expert_system": {
+        "status_accuracy": 100.0,
+        "candidate_exact_match": 100.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 100.0
+      }
+    },
+    "heldout": {
+      "keyword_baseline": {
+        "status_accuracy": 54.5,
+        "candidate_exact_match": 65.9,
+        "candidate_precision": 95.7,
+        "candidate_recall": 59.5
+      },
+      "expert_system": {
+        "status_accuracy": 65.9,
+        "candidate_exact_match": 88.6,
+        "candidate_precision": 100.0,
+        "candidate_recall": 86.5
+      }
+    }
+  },
+  "G_multi_turn": {
+    "passed": 6,
+    "total": 9,
+    "failures": [
+      {
+        "scenario": "contradiction in one message is not guessed",
+        "ok": false,
+        "expected": [
+          "NEEDS_CLARIFICATION"
+        ],
+        "got": [
+          "NOT_MATCHED_BASED_ON_STATED_RULES"
+        ]
+      },
+      {
+        "scenario": "noise in the middle keeps the pending question",
+        "ok": false,
+        "expected": [
+          "NEEDS_CLARIFICATION",
+          "UNINTELLIGIBLE",
+          "POTENTIAL_MATCH"
+        ],
+        "got": [
+          "NEEDS_CLARIFICATION",
+          "UNINTELLIGIBLE",
+          "UNINTELLIGIBLE"
+        ]
+      },
+      {
+        "scenario": "unsupported question in the middle keeps the pending question",
+        "ok": false,
+        "expected": [
+          "NEEDS_CLARIFICATION",
+          "UNSUPPORTED",
+          "POTENTIAL_MATCH"
+        ],
+        "got": [
+          "NEEDS_CLARIFICATION",
+          "UNSUPPORTED",
+          "UNINTELLIGIBLE"
+        ]
+      }
+    ]
+  },
+  "H_translation_failure": {
+    "passed": 4,
+    "total": 4,
+    "failures": [],
+    "note": "The live Google call is not covered: no credentials were available. Mock transport only."
+  },
+  "I_nlp_intent_heldout": {
+    "accuracy": 86.4,
+    "n": 44,
+    "misses": [
+      {
+        "id": "H22",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H23",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H24",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H25",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H26",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H29",
+        "got": "UNINTELLIGIBLE",
+        "expected": "GREETING"
+      }
+    ]
+  }
+}

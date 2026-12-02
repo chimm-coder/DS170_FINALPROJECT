@@ -1,0 +1,165 @@
+{
+  "tag": "run",
+  "generated": "2026-12-01 09:36 UTC",
+  "A_rule_engine": {
+    "passed": 39,
+    "total": 39,
+    "failures": []
+  },
+  "B_end_to_end": {
+    "corrected": {
+      "summary": {
+        "n": 30,
+        "all_checks_pass": 30,
+        "status_accuracy": 100.0,
+        "candidate_exact_match": 100.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 100.0,
+        "candidate_f1": 100.0
+      },
+      "failures": []
+    },
+    "heldout": {
+      "summary": {
+        "n": 44,
+        "all_checks_pass": 43,
+        "status_accuracy": 97.7,
+        "candidate_exact_match": 100.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 100.0,
+        "candidate_f1": 100.0
+      },
+      "failures": [
+        {
+          "id": "H18",
+          "query": "I own 1.5 hectares of rice land and I'm in the RSBSA. Is there DA cash aid?",
+          "expected": "POTENTIAL_MATCH",
+          "got": "NEEDS_CLARIFICATION",
+          "exp_c": [
+            "DA_RFFA"
+          ],
+          "got_c": [
+            "DA_RFFA"
+          ],
+          "caution_ok": true,
+          "ask_ok": true
+        }
+      ]
+    },
+    "heldout_by_input_language": {
+      "en": "29/30",
+      "ceb": "11/11",
+      "mixed": "3/3"
+    }
+  },
+  "C_clarification": {
+    "cases_expecting_clarification": 14,
+    "returned_clarification": 14,
+    "false_rejections (expected not NM, got NM)": 0,
+    "replies_with_more_than_2_questions": 0,
+    "multi_concern_cases": 8,
+    "multi_concern_asked_which_first": 8
+  },
+  "D_unsupported": {
+    "expected_unsupported": 10,
+    "recall": 100.0,
+    "precision": 100.0,
+    "false_unsupported": 0,
+    "unsupported_missed": [],
+    "unintelligible_recall": 100.0
+  },
+  "E_language": {
+    "cases_checked_in_both_output_languages": 74,
+    "passed": 74,
+    "failed_ids": [],
+    "input_x_output_matrix": {
+      "input=ceb, reply=ceb": "11/11",
+      "input=ceb, reply=en": "11/11",
+      "input=cebuano, reply=ceb": "17/17",
+      "input=cebuano, reply=en": "17/17",
+      "input=en, reply=ceb": "30/30",
+      "input=en, reply=en": "30/30",
+      "input=english, reply=ceb": "11/11",
+      "input=english, reply=en": "11/11",
+      "input=mixed, reply=ceb": "5/5",
+      "input=mixed, reply=en": "5/5"
+    }
+  },
+  "F_baseline_vs_system": {
+    "corrected": {
+      "keyword_baseline": {
+        "status_accuracy": 70.0,
+        "candidate_exact_match": 70.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 66.7
+      },
+      "expert_system": {
+        "status_accuracy": 100.0,
+        "candidate_exact_match": 100.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 100.0
+      }
+    },
+    "heldout": {
+      "keyword_baseline": {
+        "status_accuracy": 54.5,
+        "candidate_exact_match": 65.9,
+        "candidate_precision": 95.7,
+        "candidate_recall": 59.5
+      },
+      "expert_system": {
+        "status_accuracy": 97.7,
+        "candidate_exact_match": 100.0,
+        "candidate_precision": 100.0,
+        "candidate_recall": 100.0
+      }
+    }
+  },
+  "G_multi_turn": {
+    "passed": 9,
+    "total": 9,
+    "failures": []
+  },
+  "H_translation_failure": {
+    "passed": 4,
+    "total": 4,
+    "failures": [],
+    "note": "The live Google call is not covered: no credentials were available. Mock transport only."
+  },
+  "I_nlp_intent_heldout": {
+    "accuracy": 86.4,
+    "n": 44,
+    "misses": [
+      {
+        "id": "H22",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H23",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H24",
+        "got": "LOCATE_OFFICE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H25",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H26",
+        "got": "INQUIRE_ASSISTANCE",
+        "expected": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "H29",
+        "got": "UNINTELLIGIBLE",
+        "expected": "GREETING"
+      }
+    ]
+  }
+}
