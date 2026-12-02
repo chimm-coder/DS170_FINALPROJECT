@@ -90,13 +90,9 @@ Example request:
 
 **Response:**
 
-The response returns the chatbot's generated reply (text),
-decision status (decision_status), identified assistance
-programs (candidate_services), follow-up questions (questions),
-missing information (missing_information), required documents
-(required_documents), application instructions (application_instructions), 
-official references (official_sources), and disclaimer (disclaimer).
-It also includes the conversation's session_id for continuing the interaction.
+**Response:**
+
+The response returns the chatbot's generated reply (`text`), decision status (`decision_status`), identified assistance programs (`candidate_services`), follow-up questions (`questions`), missing information (`missing_information`), required documents (`required_documents`), application instructions (`application_instructions`), official references (`official_sources`), and disclaimer (`disclaimer`). It also includes the conversation's `session_id` for continuing the interaction.
 
 Possible `decision_status` values:
 
