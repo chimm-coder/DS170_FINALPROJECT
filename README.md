@@ -90,7 +90,13 @@ Example request:
 
 **Response:**
 
-The response returns the chatbot's generated reply (`text`), decision status (`decision_status`), identified assistance programs (`candidate_services`), follow-up questions (`questions`), missing information (`missing_information`), required documents (`required_documents`), application instructions (`application_instructions`), official references (`official_sources`), and disclaimer (`disclaimer`). It also includes the conversation's `session_id` for continuing the interaction.
+The response returns the chatbot's generated reply (text),
+decision status (decision_status), identified assistance
+programs (candidate_services), follow-up questions (questions),
+missing information (missing_information), required documents
+(required_documents), application instructions (application_instructions), 
+official references (official_sources), and disclaimer (disclaimer).
+It also includes the conversation's session_id for continuing the interaction.
 
 Possible `decision_status` values:
 
@@ -123,7 +129,11 @@ An optional Google Cloud Translation fallback is available for text that does no
 
 ## Privacy
 
-Conversation data is held temporarily in server memory and is removed after the session expires. Messages are not stored on disk or written to application logs. The browser stores the selected language and a temporary session ID.
+Conversation data is held temporarily in server memory
+and is removed after 30 minutes of inactivity. Messages
+are not stored on disk or written to application logs.
+The browser stores the selected language and a temporary
+session ID.
 
 ## Running Tests
 
