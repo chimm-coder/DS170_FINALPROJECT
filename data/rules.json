@@ -1,0 +1,1612 @@
+{
+  "_note": "Rule base for SerbisyoDali. verification_status: VERIFIED_OFFICIAL = stated in an official page or statute seen in search; PROVISIONAL = reported by secondary sources or from official material that was not fully read; UNVERIFIED = only from the supplied services.json. Only VERIFIED_OFFICIAL restrictions may produce not_matched; PROVISIONAL and UNVERIFIED restrictions produce caution only. Cebuano text is a DRAFT that needs review by a native speaker before release. Candidate services come only from MATCHING rules over facts (including TRUE-only topic facts); classifier categories are not used to pick services.",
+  "ceb_review_status": "DRAFT_NEEDS_NATIVE_REVIEW",
+  "tri_state_values": [
+    "TRUE",
+    "FALSE",
+    "UNKNOWN"
+  ],
+  "decision_statuses": [
+    "POTENTIAL_MATCH",
+    "NEEDS_CLARIFICATION",
+    "NOT_MATCHED_BASED_ON_STATED_RULES",
+    "UNSUPPORTED",
+    "UNINTELLIGIBLE"
+  ],
+  "rule_types": [
+    "MATCHING",
+    "ELIGIBILITY",
+    "RESTRICTION",
+    "CLARIFICATION",
+    "DOCUMENT"
+  ],
+  "general_clarification": {
+    "question_id": "Q_NEED_TYPE",
+    "when": "No service can be named from the facts, for example a request for general cash aid."
+  },
+  "fact_definitions": {
+    "has_medical_emergency": {
+      "extractor_key": "has_medical_emergency",
+      "extractable": true
+    },
+    "has_deceased_dependent": {
+      "extractor_key": "has_deceased_dependent",
+      "extractable": true
+    },
+    "is_stranded_or_emergency_travel": {
+      "extractor_key": "is_stranded_or_emergency_travel",
+      "extractable": true
+    },
+    "is_displaced_or_underemployed": {
+      "extractor_key": "is_displaced_or_underemployed",
+      "extractable": true,
+      "note": "Partner 1 keywords include 'unemployed' and 'out of work'; the fact manager treats those two as weak evidence (UNKNOWN), not TRUE."
+    },
+    "is_at_least_18_years_old": {
+      "extractor_key": "is_at_least_18_years_old",
+      "extractable": true,
+      "derived_from": "numeric age parsed by fact manager"
+    },
+    "is_government_employee": {
+      "extractor_key": "is_regular_government_employee",
+      "extractable": true,
+      "note": "Renamed: the reported TUPAD exclusion is not limited to regular/permanent staff."
+    },
+    "household_member_availed_tupad_this_year": {
+      "extractor_key": null,
+      "extractable": false
+    },
+    "intends_to_start_micro_enterprise": {
+      "extractor_key": "intends_to_start_micro_enterprise",
+      "extractable": true
+    },
+    "has_unliquidated_previous_SLP_grant": {
+      "extractor_key": null,
+      "extractable": false,
+      "note": "No keywords exist; add to fact manager patterns."
+    },
+    "is_enrolled_college_student": {
+      "extractor_key": "is_enrolled_college_student",
+      "extractable": true
+    },
+    "already_enjoying_full_scholarship_grant": {
+      "extractor_key": "already_enjoying_full_scholarship_grant",
+      "extractable": true
+    },
+    "is_student_or_out_of_school_youth": {
+      "extractor_key": "is_student_or_out_of_school_youth",
+      "extractable": true
+    },
+    "age_between_15_and_30": {
+      "extractor_key": "age_between_15_and_30",
+      "extractable": true,
+      "derived_from": "numeric age parsed by fact manager",
+      "note": "Partner 1 keywords stop at 25 and break on '20-year-old'."
+    },
+    "household_income_within_spes_threshold": {
+      "extractor_key": null,
+      "extractable": false,
+      "note": "Replaces parents_combined_income_below_poverty_threshold. Only an explicit user statement sets it."
+    },
+    "is_registered_in_RSBSA": {
+      "extractor_key": "is_registered_in_RSBSA",
+      "extractable": true
+    },
+    "farms_rice": {
+      "extractor_key": null,
+      "extractable": false,
+      "note": "Replaces non_rice_farmer. Fact manager patterns: humay, palay, rice farmer, rice field."
+    },
+    "tills_two_hectares_or_less": {
+      "extractor_key": "tills_two_hectares_or_less",
+      "extractable": true,
+      "note": "Partner 1 keyword 'ektarya' alone sets TRUE even for '5 ka ektarya'; fact manager must parse the number."
+    },
+    "is_indigent": {
+      "extractor_key": "is_indigent",
+      "extractable": true,
+      "informational_only": true,
+      "note": "Recorded and shown to the social worker context, but no rule requires it."
+    },
+    "is_currently_beneficiary_of_4Ps": {
+      "extractor_key": "is_currently_beneficiary_of_4Ps",
+      "extractable": true,
+      "informational_only": true,
+      "note": "No verified rule uses this fact."
+    },
+    "seeks_work_or_emergency_employment": {
+      "extractor_key": null,
+      "extractable": true,
+      "type": "topic",
+      "note": "Asks for work, emergency employment, or names TUPAD. Set TRUE only from text patterns in the fact manager; never FALSE."
+    },
+    "seeks_student_job": {
+      "extractor_key": null,
+      "extractable": true,
+      "type": "topic",
+      "note": "Asks for a vacation or student job, or names SPES. Set TRUE only from text patterns in the fact manager; never FALSE."
+    },
+    "seeks_education_aid": {
+      "extractor_key": null,
+      "extractable": true,
+      "type": "topic",
+      "note": "Asks for a scholarship, tuition help, or names CHED/Tulong Dunong. Set TRUE only from text patterns in the fact manager; never FALSE."
+    },
+    "seeks_farmer_aid": {
+      "extractor_key": null,
+      "extractable": true,
+      "type": "topic",
+      "note": "A farmer asks about assistance, or names RSBSA. Set TRUE only from text patterns in the fact manager; never FALSE."
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "R-MED-MATCH-01",
+      "service_id": "DSWD_AICS_MED",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [
+          {
+            "fact": "has_medical_emergency",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "A hospital, medicine, laboratory or similar medical need was described.",
+        "ceb": "Gihisgotan ang gasto sa ospital, tambal, o laboratoryo."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-MED-ELIG-01",
+      "service_id": "DSWD_AICS_MED",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "has_medical_emergency",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_MEDICAL_NEED"
+      },
+      "explanation": {
+        "en": "AICS Medical needs a medical need. A general request for cash alone is not enough to point to it.",
+        "ceb": "Kinahanglan adunay medikal nga panginahanglan. Dili igo ang kwarta lang nga gipangayo."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-MED-ELIG-02",
+      "service_id": "DSWD_AICS_MED",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "agency_assessment_note"
+      },
+      "explanation": {
+        "en": "A social worker interviews you and decides based on your situation. Some offices may ask for a certificate from your barangay.",
+        "ceb": "Ang social worker mo-interview kanimo ug mohukom base sa imong kahimtang. Ang pipila ka opisina mahimong mangayo ug certificate gikan sa barangay."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": "Replaces supplied mandatory condition is_indigent."
+    },
+    {
+      "rule_id": "R-MED-DOC-01",
+      "service_id": "DSWD_AICS_MED",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Valid ID of the client",
+            "level": "required"
+          },
+          {
+            "name": "Medical certificate, clinical abstract, or discharge summary signed by the physician",
+            "level": "required"
+          },
+          {
+            "name": "Hospital bill, prescription, or laboratory request/quotation",
+            "level": "required"
+          },
+          {
+            "name": "Barangay certificate of residency, indigency, or need for assistance",
+            "level": "may_be_required"
+          },
+          {
+            "name": "Social case study report or case summary from a registered social worker",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Bring the documents to your city/municipal social welfare office (CSWDO/MSWDO) or the DSWD Crisis Intervention Unit for interview and assessment."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. The social worker decides what is needed for your case.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang social worker ang mohukom unsa ang kinahanglan sa imong kaso."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER",
+        "SRC_AICS_FO10"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": "Exact thresholds for the case study report differ between documents; not stated to users."
+    },
+    {
+      "rule_id": "R-BUR-MATCH-01",
+      "service_id": "DSWD_AICS_BURIAL",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [
+          {
+            "fact": "has_deceased_dependent",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "A death in the family or a funeral or burial cost was described.",
+        "ceb": "Gihisgotan ang kamatayon sa pamilya o gasto sa lungon ug lubong."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-BUR-ELIG-01",
+      "service_id": "DSWD_AICS_BURIAL",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "has_deceased_dependent",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_DECEASED"
+      },
+      "explanation": {
+        "en": "AICS Burial needs a death and an outstanding funeral or burial cost.",
+        "ceb": "Kinahanglan adunay namatay ug gasto sa lubong nga wala pa mabayran."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-BUR-ELIG-02",
+      "service_id": "DSWD_AICS_BURIAL",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "agency_assessment_note"
+      },
+      "explanation": {
+        "en": "A social worker interviews you and decides based on your situation. Some offices may ask for a certificate from your barangay.",
+        "ceb": "Ang social worker mo-interview kanimo ug mohukom base sa imong kahimtang. Ang pipila ka opisina mahimong mangayo ug certificate gikan sa barangay."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-BUR-DOC-01",
+      "service_id": "DSWD_AICS_BURIAL",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Valid ID of the client",
+            "level": "required"
+          },
+          {
+            "name": "Death certificate, or certification from the tribal chieftain",
+            "level": "required"
+          },
+          {
+            "name": "Funeral contract or funeral bill/statement",
+            "level": "required"
+          },
+          {
+            "name": "Barangay certificate of residency, indigency, or need for assistance",
+            "level": "may_be_required"
+          },
+          {
+            "name": "Transfer permit, if the remains are being transported (not required for customary practices of Moro and Indigenous Peoples)",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Bring the documents to your city/municipal social welfare office (CSWDO/MSWDO) or the DSWD Crisis Intervention Unit."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. The social worker decides what is needed for your case.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang social worker ang mohukom unsa ang kinahanglan sa imong kaso."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER",
+        "SRC_AICS_FO10"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TRA-MATCH-01",
+      "service_id": "DSWD_AICS_TRANSPO",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_stranded_or_emergency_travel",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "Being stranded or needing emergency travel home was described.",
+        "ceb": "Gihisgotan nga na-stranded o kinahanglan mouli dayon."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TRA-ELIG-01",
+      "service_id": "DSWD_AICS_TRANSPO",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_stranded_or_emergency_travel",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_STRANDED"
+      },
+      "explanation": {
+        "en": "AICS Transportation needs an emergency travel situation such as being stranded.",
+        "ceb": "Kinahanglan adunay emerhensya sa pagbiyahe, sama sa na-stranded."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TRA-ELIG-02",
+      "service_id": "DSWD_AICS_TRANSPO",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "agency_assessment_note"
+      },
+      "explanation": {
+        "en": "A social worker interviews you and decides based on your situation. Some offices may ask for a certificate from your barangay.",
+        "ceb": "Ang social worker mo-interview kanimo ug mohukom base sa imong kahimtang. Ang pipila ka opisina mahimong mangayo ug certificate gikan sa barangay."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TRA-DOC-01",
+      "service_id": "DSWD_AICS_TRANSPO",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Valid ID of the client",
+            "level": "required"
+          },
+          {
+            "name": "Barangay certificate of residency, indigency, or need for assistance",
+            "level": "may_be_required"
+          },
+          {
+            "name": "Police blotter or other supporting document, if applicable to the situation",
+            "level": "may_be_required"
+          },
+          {
+            "name": "Social case study report or social worker justification",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Go to the nearest city/municipal social welfare office (CSWDO/MSWDO) or DSWD Crisis Intervention Unit."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. The social worker decides what is needed for your case.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang social worker ang mohukom unsa ang kinahanglan sa imong kaso."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER",
+        "SRC_AICS_FO10"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TUP-MATCH-01",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [],
+        "any": [
+          {
+            "fact": "is_displaced_or_underemployed",
+            "is": true
+          },
+          {
+            "fact": "seeks_work_or_emergency_employment",
+            "is": true
+          }
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "Loss of work, daily-wage or informal work, a calamity affecting income, or a request for emergency employment was described.",
+        "ceb": "Gihisgotan nga nawad-an ug trabaho, adlawan ang kita, naapektuhan sa kalamidad, o nangayo ug emergency nga trabaho."
+      },
+      "source_refs": [
+        "SRC_TUPAD_DO239B_NEWS",
+        "SRC_TUPAD_COA_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TUP-ELIG-01",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_displaced_or_underemployed",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_WORK_STATUS"
+      },
+      "explanation": {
+        "en": "TUPAD is for disadvantaged or displaced workers. Being unemployed alone does not make someone a disadvantaged worker.",
+        "ceb": "Ang TUPAD alang sa disadvantaged o displaced nga mga trabahante. Ang walay trabaho lang dili awtomatikong mokwalipikar."
+      },
+      "source_refs": [
+        "SRC_TUPAD_COA_NEWS",
+        "SRC_TUPAD_DO239B_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Order text not read; groups reported as widened by DO 239-B s. 2026."
+    },
+    {
+      "rule_id": "R-TUP-ELIG-02",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_at_least_18_years_old",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_AGE"
+      },
+      "explanation": {
+        "en": "TUPAD beneficiaries are reported to be aged 18 or older.",
+        "ceb": "Ang mga benepisyaryo sa TUPAD gireport nga 18 anyos pataas."
+      },
+      "source_refs": [
+        "SRC_TUPAD_COA_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TUP-RESTR-01",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "RESTRICTION",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_government_employee",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "caution",
+        "reason": "reported_government_employee_exclusion"
+      },
+      "explanation": {
+        "en": "TUPAD rules reported in news and audit findings exclude government employees. Whether the 2026 amendment keeps this is not confirmed here. Please ask the PESO or DOLE office before applying.",
+        "ceb": "Ang mga lagda sa TUPAD nga gireport naghilak-os sa mga empleyado sa gobyerno. Wala pa mapamatud-i kung gipabilin kini sa 2026 nga amendment. Pangutan-a ang PESO o DOLE sa dili pa mag-apply."
+      },
+      "source_refs": [
+        "SRC_TUPAD_COA_NEWS",
+        "SRC_TUPAD_COA_PHILSTAR",
+        "SRC_TUPAD_DO239B_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Unresolved: read DO 239 s. 2023 and DO 239-B s. 2026 text. Do not convert to not_matched until confirmed."
+    },
+    {
+      "rule_id": "R-TUP-RESTR-02",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "RESTRICTION",
+      "conditions": {
+        "all": [
+          {
+            "fact": "household_member_availed_tupad_this_year",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "caution",
+        "reason": "one_member_per_family_per_year"
+      },
+      "explanation": {
+        "en": "One eligible member per family is reported to benefit once per calendar year.",
+        "ceb": "Usa ka kwalipikadong miyembro matag pamilya kada tuig ang gireport nga makabenepisyo."
+      },
+      "source_refs": [
+        "SRC_TUPAD_COA_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Fact is not extractable from text; stays UNKNOWN unless the user states it."
+    },
+    {
+      "rule_id": "R-TUP-DOC-01",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Valid government-issued ID",
+            "level": "required"
+          },
+          {
+            "name": "TUPAD profiling form, completed with the PESO or DOLE office",
+            "level": "required"
+          },
+          {
+            "name": "Barangay certification of residency or displaced-worker status",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Register through your local PESO or DOLE field office. Intake depends on program availability in your area."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. The DOLE or PESO office confirms the final list.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang DOLE o PESO ang mo-kumpirma sa katapusang lista."
+      },
+      "source_refs": [
+        "SRC_TUPAD_DO239B_NEWS"
+      ],
+      "verification_status": "UNVERIFIED",
+      "notes": "Document list comes from the supplied services.json only."
+    },
+    {
+      "rule_id": "R-SLP-MATCH-01",
+      "service_id": "DSWD_SLP",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [
+          {
+            "fact": "intends_to_start_micro_enterprise",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "Starting or expanding a small business or livelihood was described.",
+        "ceb": "Gihisgotan ang pagtukod o pagpalambo sa gamay nga negosyo."
+      },
+      "source_refs": [
+        "SRC_SLP_DSWD_FO1"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-SLP-ELIG-01",
+      "service_id": "DSWD_SLP",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "intends_to_start_micro_enterprise",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_SLP_PLAN"
+      },
+      "explanation": {
+        "en": "The Seed Capital Fund is start-up or expansion capital for a micro-enterprise. It is one modality of the Sustainable Livelihood Program, not a general cash grant.",
+        "ceb": "Ang Seed Capital Fund puhunan sa pagsugod o pagpalambo sa gamay nga negosyo. Usa kini ka modality sa SLP, dili kini kwarta nga ihatag lang."
+      },
+      "source_refs": [
+        "SRC_SLP_DSWD_FO1"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-SLP-ELIG-02",
+      "service_id": "DSWD_SLP",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "agency_assessment_note"
+      },
+      "explanation": {
+        "en": "DSWD decides who qualifies as a participant, using its own poverty assessment such as Listahanan name-matching or an SLP means test. 4Ps membership is not required.",
+        "ceb": "Ang DSWD ang mohukom kinsa ang mokwalipikar, gamit ang ilang poverty assessment. Dili kinahanglan nga miyembro sa 4Ps."
+      },
+      "source_refs": [
+        "SRC_SLP_MC2018_014_MIRROR",
+        "SRC_SLP_MC2019_022_MIRROR"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Based on mirrored circulars; confirm on dswd.gov.ph."
+    },
+    {
+      "rule_id": "R-SLP-RESTR-01",
+      "service_id": "DSWD_SLP",
+      "rule_type": "RESTRICTION",
+      "conditions": {
+        "all": [
+          {
+            "fact": "has_unliquidated_previous_SLP_grant",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "caution",
+        "reason": "previous_grant_unliquidated"
+      },
+      "explanation": {
+        "en": "An earlier SLP grant that has not been liquidated may affect a new application. The SLP office can confirm.",
+        "ceb": "Ang miaging SLP grant nga wala pa na-liquidate mahimong makaapekto sa bag-ong aplikasyon. Ang SLP office ang mo-kumpirma."
+      },
+      "source_refs": [],
+      "verification_status": "UNVERIFIED",
+      "notes": "Taken from supplied services.json only; no source found."
+    },
+    {
+      "rule_id": "R-SLP-DOC-01",
+      "service_id": "DSWD_SLP",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Valid government ID",
+            "level": "required"
+          },
+          {
+            "name": "SLP application form with a simple livelihood or business plan",
+            "level": "required"
+          },
+          {
+            "name": "Proof of poverty status or Listahanan record (DSWD can check this itself)",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Contact the DSWD SLP Project Development Officer assigned to your municipality. Individuals and SLP associations follow different routes."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. DSWD confirms the final list.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang DSWD ang mo-kumpirma sa katapusang lista."
+      },
+      "source_refs": [
+        "SRC_SLP_MC2018_014_MIRROR"
+      ],
+      "verification_status": "UNVERIFIED",
+      "notes": "Document list comes from supplied services.json and a mirrored circular."
+    },
+    {
+      "rule_id": "R-TDP-MATCH-01",
+      "service_id": "CHED_TDP",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [],
+        "any": [
+          {
+            "fact": "seeks_education_aid",
+            "is": true
+          }
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "A request for a scholarship or financial help for school was described.",
+        "ceb": "Gihisgotan ang pangayo ug scholarship o tabang sa gasto sa eskwela."
+      },
+      "source_refs": [
+        "SRC_CHED_TDP_UNIFAST_2024"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TDP-ELIG-01",
+      "service_id": "CHED_TDP",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_enrolled_college_student",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_ENROLLED"
+      },
+      "explanation": {
+        "en": "Tulong Dunong supports students in college. Low income is not treated here as a universal condition.",
+        "ceb": "Ang Tulong Dunong para sa mga estudyante sa kolehiyo. Dili awtomatikong kinahanglan ang ubos nga kita dinhi."
+      },
+      "source_refs": [
+        "SRC_CHED_TDP_UNIFAST_2024",
+        "SRC_CHED_TDP_2026_SECONDARY"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "UniFAST MC 02 s. 2026 text not read."
+    },
+    {
+      "rule_id": "R-TDP-ELIG-02",
+      "service_id": "CHED_TDP",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "agency_assessment_note"
+      },
+      "explanation": {
+        "en": "The school must take part in the program and have an open application call. Your school scholarship office can confirm.",
+        "ceb": "Kinahanglan nga miapil ang eskwelahan ug adunay bukas nga application call. Ang scholarship office sa eskwelahan ang mo-kumpirma."
+      },
+      "source_refs": [
+        "SRC_CHED_TDP_2026_SECONDARY"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TDP-RESTR-01",
+      "service_id": "CHED_TDP",
+      "rule_type": "RESTRICTION",
+      "conditions": {
+        "all": [
+          {
+            "fact": "already_enjoying_full_scholarship_grant",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "caution",
+        "reason": "other_national_scholarship"
+      },
+      "explanation": {
+        "en": "Earlier Tulong Dunong and TES materials list holders of other national scholarships as not eligible. The current 2026 circular was not checked, so please confirm with your school scholarship office or CHED-UniFAST.",
+        "ceb": "Ang naunang mga materyales naglista nga dili kwalipikado ang adunay lain nga nasudnon nga scholarship. Wala pa masusi ang karon nga 2026 nga circular, busa pangutan-a ang scholarship office o CHED-UniFAST."
+      },
+      "source_refs": [
+        "SRC_CHED_TDP_2026_SECONDARY"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Unresolved: read UniFAST MC 02 s. 2026."
+    },
+    {
+      "rule_id": "R-TDP-DOC-01",
+      "service_id": "CHED_TDP",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Certificate of Registration or Enrollment",
+            "level": "required"
+          },
+          {
+            "name": "Tulong Dunong application form",
+            "level": "required"
+          },
+          {
+            "name": "Certificate of indigency from the Punong Barangay",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Apply through your school's scholarship or student affairs office when an application call is open."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. Your school confirms the final list.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang eskwelahan ang mo-kumpirma sa katapusang lista."
+      },
+      "source_refs": [
+        "SRC_CHED_TDP_2026_SECONDARY"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "From a secondary summary only."
+    },
+    {
+      "rule_id": "R-SPE-MATCH-01",
+      "service_id": "DOLE_SPES",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [],
+        "any": [
+          {
+            "fact": "seeks_student_job",
+            "is": true
+          }
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "A request for a vacation or short-term job for students was described.",
+        "ceb": "Gihisgotan ang pangayo ug summer o mubo nga trabaho alang sa estudyante."
+      },
+      "source_refs": [
+        "SRC_SPES_RA10917"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-SPE-ELIG-01",
+      "service_id": "DOLE_SPES",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_student_or_out_of_school_youth",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_STUDENT_STATUS"
+      },
+      "explanation": {
+        "en": "SPES covers students, out-of-school youth who plan to enroll, and dependents of displaced workers.",
+        "ceb": "Ang SPES para sa mga estudyante, out-of-school youth nga mo-enroll, ug dependents sa displaced nga mga trabahante."
+      },
+      "source_refs": [
+        "SRC_SPES_RA10917"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": "Dependents of displaced workers are also covered by the law; the extractor has no fact for that route."
+    },
+    {
+      "rule_id": "R-SPE-ELIG-02",
+      "service_id": "DOLE_SPES",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "age_between_15_and_30",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_AGE_YOUTH"
+      },
+      "explanation": {
+        "en": "SPES applicants must be 15 to 30 years old.",
+        "ceb": "Ang mga aplikante sa SPES kinahanglan 15 hangtod 30 anyos."
+      },
+      "source_refs": [
+        "SRC_SPES_RA10917"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-SPE-ELIG-03",
+      "service_id": "DOLE_SPES",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "household_income_within_spes_threshold",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": false,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_HOUSEHOLD_INCOME"
+      },
+      "explanation": {
+        "en": "Parents' combined income, with the applicant's own, must not exceed the regional poverty threshold for a family of six. A statement like 'low income' is noted but the PESO checks this with documents.",
+        "ceb": "Ang kombinadong kita sa ginikanan, upod ang kita sa aplikante, dili molapas sa regional poverty threshold alang sa pamilya nga unom. Ang PESO ang mo-susi pinaagi sa dokumento."
+      },
+      "source_refs": [
+        "SRC_SPES_RA10917",
+        "SRC_SPES_DEPED_2025"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": "Design choice: non-blocking because a self-statement cannot prove a figure. FALSE only if the user states income above the threshold."
+    },
+    {
+      "rule_id": "R-SPE-DOC-01",
+      "service_id": "DOLE_SPES",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "Birth certificate or other official document showing date of birth",
+            "level": "required"
+          },
+          {
+            "name": "SPES application form (from the PESO)",
+            "level": "required"
+          },
+          {
+            "name": "Proof of enrollment or latest report card showing passing grades",
+            "level": "required"
+          },
+          {
+            "name": "Proof of parents' income (for example ITR, or barangay certificate of indigency)",
+            "level": "required"
+          },
+          {
+            "name": "Passport-size photos",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Register at your local PESO during the SPES intake period."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. Your PESO confirms the final list.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang PESO ang mo-kumpirma sa katapusang lista."
+      },
+      "source_refs": [
+        "SRC_SPES_DEPED_2025"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Lists vary by PESO; compiled from search excerpts."
+    },
+    {
+      "rule_id": "R-RFF-MATCH-01",
+      "service_id": "DA_RFFA",
+      "rule_type": "MATCHING",
+      "conditions": {
+        "all": [],
+        "any": [
+          {
+            "fact": "is_registered_in_RSBSA",
+            "is": true
+          },
+          {
+            "fact": "farms_rice",
+            "is": true
+          },
+          {
+            "fact": "seeks_farmer_aid",
+            "is": true
+          }
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "candidate_service"
+      },
+      "explanation": {
+        "en": "Rice farming, RSBSA registration, or a farmer asking about assistance was described.",
+        "ceb": "Gihisgotan ang pagpanguma ug humay, pagpa-rehistro sa RSBSA, o mag-uuma nga nangayo ug tabang."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-RFF-ELIG-01",
+      "service_id": "DA_RFFA",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "is_registered_in_RSBSA",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_RSBSA"
+      },
+      "explanation": {
+        "en": "RFFA is for farmers registered in the RSBSA.",
+        "ceb": "Ang RFFA para sa mga mag-uuma nga rehistrado sa RSBSA."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE",
+        "SRC_RFFA_RCEF_QUALIFICATION"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-RFF-ELIG-02",
+      "service_id": "DA_RFFA",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "tills_two_hectares_or_less",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_RICE_AREA"
+      },
+      "explanation": {
+        "en": "RFFA covers rice area of 2 hectares or less declared in the RSBSA.",
+        "ceb": "Ang RFFA para sa yuta nga humay nga 2 ka ektarya o ubos pa nga gideklara sa RSBSA."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE",
+        "SRC_RFFA_RCEF_QUALIFICATION"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-RFF-ELIG-03",
+      "service_id": "DA_RFFA",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [
+          {
+            "fact": "farms_rice",
+            "is": true
+          }
+        ],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "required_condition",
+        "blocking": true,
+        "on_false": "NOT_MATCHED",
+        "on_unknown_ask": "Q_RICE_CROP"
+      },
+      "explanation": {
+        "en": "RFFA is for rice farmers. Farmers of other crops are not covered.",
+        "ceb": "Ang RFFA para sa mga mag-uuma ug humay. Dili apil ang ubang tanom."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-RFF-ELIG-04",
+      "service_id": "DA_RFFA",
+      "rule_type": "ELIGIBILITY",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "agency_assessment_note"
+      },
+      "explanation": {
+        "en": "Payouts happen in cycles set by the DA for each region. Ask your Municipal Agriculture Office whether a payout is open now.",
+        "ceb": "Ang pagpagawas sa tabang naay iskedyul sa DA matag rehiyon. Pangutan-a ang Municipal Agriculture Office kung naay bukas karon."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Current cycle and amounts differ by region and year; not stated as a fact to users."
+    },
+    {
+      "rule_id": "R-RFF-DOC-01",
+      "service_id": "DA_RFFA",
+      "rule_type": "DOCUMENT",
+      "conditions": {
+        "all": [],
+        "any": []
+      },
+      "expected_conclusion": {
+        "effect": "documents",
+        "documents": [
+          {
+            "name": "RSBSA enrollment stub or RSBSA ID / Interventions Monitoring Card",
+            "level": "required"
+          },
+          {
+            "name": "Valid government-issued ID",
+            "level": "required"
+          },
+          {
+            "name": "Certification of landholding or tillage from the Municipal Agriculturist",
+            "level": "may_be_required"
+          }
+        ],
+        "instructions": "Check your RSBSA status at your City/Municipal Agriculture Office, which also advises on payout schedules."
+      },
+      "explanation": {
+        "en": "Documents commonly asked for. Your agriculture office confirms the final list.",
+        "ceb": "Mga dokumento nga kasagarang gipangayo. Ang agriculture office ang mo-kumpirma sa katapusang lista."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": "Landholding certification is from supplied services.json only."
+    },
+    {
+      "rule_id": "R-GEN-CLAR-01",
+      "service_id": "GENERAL",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": []
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_NEED_TYPE",
+        "blocking": true,
+        "priority": 1
+      },
+      "explanation": {
+        "en": "When no program can be named, ask what the need is (medical, burial, travel home, work or livelihood, school, farming) instead of guessing.",
+        "ceb": "Kung walay mapili nga programa, pangutan-a unsa ang panginahanglan imbes manag-an."
+      },
+      "source_refs": [],
+      "verification_status": "PROVISIONAL",
+      "notes": "System behaviour rule from the project brief (do not infer a service from a bare cash request), not an agency rule."
+    },
+    {
+      "rule_id": "R-MED-CLAR-01",
+      "service_id": "DSWD_AICS_MED",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "has_medical_emergency"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_MEDICAL_NEED",
+        "blocking": true,
+        "priority": 1
+      },
+      "explanation": {
+        "en": "Ask whether the need is a hospital bill, medicine, or a laboratory test when a medical need is not yet clear.",
+        "ceb": "Pangutan-a kung bayranan sa ospital, tambal, o laboratoryo ba ang panginahanglan."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TUP-CLAR-01",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "is_displaced_or_underemployed"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_WORK_STATUS",
+        "blocking": true,
+        "priority": 2
+      },
+      "explanation": {
+        "en": "Ask whether the person lost work, works informally or by the day, or was affected by a calamity, because 'unemployed' alone is not enough.",
+        "ceb": "Pangutan-a kung nawad-an ba ug trabaho, adlawan ang trabaho, o naapektuhan sa kalamidad."
+      },
+      "source_refs": [
+        "SRC_TUPAD_COA_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TUP-CLAR-02",
+      "service_id": "DOLE_TUPAD",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "is_at_least_18_years_old"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_AGE",
+        "blocking": true,
+        "priority": 3
+      },
+      "explanation": {
+        "en": "Ask for age when it has not been stated.",
+        "ceb": "Pangutan-a ang edad kung wala pa gisulti."
+      },
+      "source_refs": [
+        "SRC_TUPAD_COA_NEWS"
+      ],
+      "verification_status": "PROVISIONAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-SPE-CLAR-01",
+      "service_id": "DOLE_SPES",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "household_income_within_spes_threshold"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_HOUSEHOLD_INCOME",
+        "blocking": false,
+        "priority": 9
+      },
+      "explanation": {
+        "en": "Optional follow-up on household income; the PESO verifies it with documents.",
+        "ceb": "Opsyonal nga pangutana bahin sa kita sa panimalay; ang PESO ang mo-susi pinaagi sa dokumento."
+      },
+      "source_refs": [
+        "SRC_SPES_RA10917"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-RFF-CLAR-01",
+      "service_id": "DA_RFFA",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "farms_rice"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_RICE_CROP",
+        "blocking": true,
+        "priority": 2
+      },
+      "explanation": {
+        "en": "Ask whether the farm grows rice when a farmer does not say the crop.",
+        "ceb": "Pangutan-a kung humay ba ang gitanom."
+      },
+      "source_refs": [
+        "SRC_RFFA_RCEF_PAGE"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-BUR-CLAR-01",
+      "service_id": "DSWD_AICS_BURIAL",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "has_deceased_dependent"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_DECEASED",
+        "blocking": true,
+        "priority": 1
+      },
+      "explanation": {
+        "en": "Ask whether a family member died and the funeral or burial cost is unpaid.",
+        "ceb": "Pangutan-a kung adunay namatay ug wala pa mabayran ang gasto sa lubong."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    },
+    {
+      "rule_id": "R-TRA-CLAR-01",
+      "service_id": "DSWD_AICS_TRANSPO",
+      "rule_type": "CLARIFICATION",
+      "conditions": {
+        "all": [],
+        "any": [],
+        "unknown": [
+          "is_stranded_or_emergency_travel"
+        ]
+      },
+      "expected_conclusion": {
+        "effect": "ask",
+        "question_id": "Q_STRANDED",
+        "blocking": true,
+        "priority": 1
+      },
+      "explanation": {
+        "en": "Ask whether the person is stranded or needs emergency travel home.",
+        "ceb": "Pangutan-a kung na-stranded ba o kinahanglan mouli dayon."
+      },
+      "source_refs": [
+        "SRC_AICS_DSWD_FO1",
+        "SRC_AICS_CITIZENS_CHARTER"
+      ],
+      "verification_status": "VERIFIED_OFFICIAL",
+      "notes": ""
+    }
+  ],
+  "questions": {
+    "Q_NEED_TYPE": {
+      "asks": [],
+      "answer_type": "free_text"
+    },
+    "Q_MEDICAL_NEED": {
+      "asks": [
+        "has_medical_emergency"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_DECEASED": {
+      "asks": [
+        "has_deceased_dependent"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_STRANDED": {
+      "asks": [
+        "is_stranded_or_emergency_travel"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_WORK_STATUS": {
+      "asks": [
+        "is_displaced_or_underemployed"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_AGE": {
+      "asks": [
+        "is_at_least_18_years_old"
+      ],
+      "answer_type": "age"
+    },
+    "Q_SLP_PLAN": {
+      "asks": [
+        "intends_to_start_micro_enterprise"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_ENROLLED": {
+      "asks": [
+        "is_enrolled_college_student"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_STUDENT_STATUS": {
+      "asks": [
+        "is_student_or_out_of_school_youth"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_AGE_YOUTH": {
+      "asks": [
+        "age_between_15_and_30"
+      ],
+      "answer_type": "age"
+    },
+    "Q_HOUSEHOLD_INCOME": {
+      "asks": [
+        "household_income_within_spes_threshold"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_RSBSA": {
+      "asks": [
+        "is_registered_in_RSBSA"
+      ],
+      "answer_type": "bool"
+    },
+    "Q_RICE_AREA": {
+      "asks": [
+        "tills_two_hectares_or_less"
+      ],
+      "answer_type": "hectares"
+    },
+    "Q_RICE_CROP": {
+      "asks": [
+        "farms_rice"
+      ],
+      "answer_type": "bool"
+    }
+  }
+}

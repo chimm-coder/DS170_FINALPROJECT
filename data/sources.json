@@ -1,0 +1,237 @@
+{
+  "_note": "Every URL was returned by a search on 2026-11-30. Entries with show_to_user=false are for internal verification only and must never be presented as official links. Verification of full document text is still required for entries noted as snippet-level.",
+  "sources": [
+    {
+      "source_id": "SRC_AICS_DSWD_FO1",
+      "title": "AICS frontline service page (DSWD Field Office I)",
+      "issuer": "DSWD",
+      "source_type": "government_regional_page",
+      "url": "https://fo1.dswd.gov.ph/programs/frontline-services/assistance-to-individuals-in-crisis-situations/",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_AICS_MED",
+        "DSWD_AICS_BURIAL",
+        "DSWD_AICS_TRANSPO"
+      ],
+      "covers": "Social worker assessment is the basis for assistance; barangay certificate of residency/indigency/need 'may be required'; medical case study report for larger amounts; burial transfer permit if applicable.",
+      "show_to_user": true,
+      "reliability_note": "Official DSWD page. Snippet-level reading; full circular not read."
+    },
+    {
+      "source_id": "SRC_AICS_CITIZENS_CHARTER",
+      "title": "AICS Citizen's Charter (onsite, DSWD offices)",
+      "issuer": "DSWD",
+      "source_type": "official_government",
+      "url": "https://aics.dswd.gov.ph/wp-content/uploads/2023/08/AICS-Citizens-Charter-Onsite.pdf",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_AICS_MED",
+        "DSWD_AICS_BURIAL",
+        "DSWD_AICS_TRANSPO"
+      ],
+      "covers": "Who may avail: indigent, marginalized, vulnerable/disadvantaged individuals and families 'or otherwise in crisis' based on social worker assessment; document checklists per assistance type.",
+      "show_to_user": true,
+      "reliability_note": "Official DSWD document. Snippet-level reading."
+    },
+    {
+      "source_id": "SRC_AICS_FO10",
+      "title": "AICS to individuals (DSWD Field Office X)",
+      "issuer": "DSWD",
+      "source_type": "government_regional_page",
+      "url": "https://fo10.dswd.gov.ph/services/assistance-in-crisis-situation/to-individuals",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_AICS_MED",
+        "DSWD_AICS_BURIAL",
+        "DSWD_AICS_TRANSPO"
+      ],
+      "covers": "Regional document lists: hospital bill / prescription / laboratory request; funeral contract and death certificate; police blotter for some transport cases.",
+      "show_to_user": true,
+      "reliability_note": "Official regional DSWD page. Regional offices may add requirements."
+    },
+    {
+      "source_id": "SRC_AICS_MC6_2023_MIRROR",
+      "title": "DSWD MC No. 6 s. 2023 (amendment to MC 16 s. 2022)",
+      "issuer": "DSWD (mirrored)",
+      "source_type": "third_party_mirror",
+      "url": "https://batasnatin.com/laws/mc-mc-2023-006",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_AICS_MED",
+        "DSWD_AICS_BURIAL",
+        "DSWD_AICS_TRANSPO"
+      ],
+      "covers": "Indicates the current AICS guidelines are MC 16 s. 2022 as amended by MC 6 s. 2023, not 'MC 16 s. 2023' as in the supplied services.json.",
+      "show_to_user": false,
+      "reliability_note": "Third-party mirror of a DSWD issuance. Must be confirmed against dswd.gov.ph before citing to users."
+    },
+    {
+      "source_id": "SRC_TUPAD_DO239B_NEWS",
+      "title": "DOLE expands livelihood programs (DO 239-B s. 2026)",
+      "issuer": "Manila Bulletin",
+      "source_type": "news",
+      "url": "https://mb.com.ph/2026/03/12/dole-expands-livelihood-programs-to-vulnerable-workers",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DOLE_TUPAD"
+      ],
+      "covers": "Reports DO 239-B s. 2026 amends DO 239 s. 2023 and widens covered groups.",
+      "show_to_user": false,
+      "reliability_note": "News report. The order text itself was not retrieved."
+    },
+    {
+      "source_id": "SRC_TUPAD_COA_NEWS",
+      "title": "COA flags deficiencies in TUPAD grants",
+      "issuer": "Tribune",
+      "source_type": "news",
+      "url": "https://tribune.net.ph/2026/09/15/coa-flags-deficiencies-in-tupad-grants",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DOLE_TUPAD"
+      ],
+      "covers": "Quotes the order: disadvantaged workers aged 18+ qualify 'except for government employees'; one eligible member per family once per calendar year.",
+      "show_to_user": false,
+      "reliability_note": "News quoting the order. Which order version is quoted is not stated; not confirmed against DO 239-B s. 2026."
+    },
+    {
+      "source_id": "SRC_TUPAD_COA_PHILSTAR",
+      "title": "COA flags DOLE program for unqualified beneficiaries",
+      "issuer": "Philstar",
+      "source_type": "news",
+      "url": "https://www.philstar.com/headlines/2024/12/26/2409945/coa-flags-dole-program-unqualified-beneficiaries-two-time-recipients",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DOLE_TUPAD"
+      ],
+      "covers": "COA treated government employees among beneficiaries as violating DO 239 s. 2023 qualifications.",
+      "show_to_user": false,
+      "reliability_note": "News report of an audit finding."
+    },
+    {
+      "source_id": "SRC_SLP_DSWD_FO1",
+      "title": "Sustainable Livelihood Program (DSWD Field Office I)",
+      "issuer": "DSWD",
+      "source_type": "government_regional_page",
+      "url": "https://fo1.dswd.gov.ph/programs/poverty-reduction-programs/sustainable-livelihood-program/",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_SLP"
+      ],
+      "covers": "Seed Capital Fund is start-up capital for small tools, raw materials and equipment to start or expand a micro-enterprise.",
+      "show_to_user": true,
+      "reliability_note": "Official DSWD page."
+    },
+    {
+      "source_id": "SRC_SLP_MC2018_014_MIRROR",
+      "title": "DSWD MC 14 s. 2018 (SLP individual livelihood referrals)",
+      "issuer": "DSWD (mirrored)",
+      "source_type": "third_party_mirror",
+      "url": "https://batasnatin.com/laws/mc-mc-2018-014-1",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_SLP"
+      ],
+      "covers": "Participant eligibility assessment uses Pantawid/Listahanan name-matching; SCF up to PHP 15,000 per eligible individual representing a household (may have been superseded).",
+      "show_to_user": false,
+      "reliability_note": "Third-party mirror; amounts and rules may have changed."
+    },
+    {
+      "source_id": "SRC_SLP_MC2019_022_MIRROR",
+      "title": "DSWD MC 22 s. 2019 (SLP guidelines)",
+      "issuer": "DSWD (mirrored)",
+      "source_type": "third_party_mirror",
+      "url": "https://batasnatin.com/laws/mc-mc-2019-022",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DSWD_SLP"
+      ],
+      "covers": "Defines SLP associations of 5-30 members and the Micro-enterprise Development Track.",
+      "show_to_user": false,
+      "reliability_note": "Third-party mirror. Not confirmed current."
+    },
+    {
+      "source_id": "SRC_CHED_TDP_UNIFAST_2024",
+      "title": "UniFAST Tulong Dunong Program infographic (2024)",
+      "issuer": "UniFAST / CHED",
+      "source_type": "official_government",
+      "url": "https://www.unifast.gov.ph/assets/pdf/infgrfx/TDP2024.pdf",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "CHED_TDP"
+      ],
+      "covers": "TDP is a subsidy under the Tertiary Education Subsidy program that supports part of tertiary education cost. Pre-dates MC 02 s. 2026.",
+      "show_to_user": true,
+      "reliability_note": "Official but older than the current circular."
+    },
+    {
+      "source_id": "SRC_CHED_TDP_2026_SECONDARY",
+      "title": "CHED Tulong Dunong Scholarship 2026-2027 application guide",
+      "issuer": "PhilScholar",
+      "source_type": "third_party_summary",
+      "url": "https://philscholar.com/ched-tulong-dunong-scholarship/",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "CHED_TDP"
+      ],
+      "covers": "Says UniFAST MC 02 s. 2026 applies from 1st semester AY 2026-27; PHP 400,000 income limit not expressly restated; documents include COR/COE and barangay certificate of indigency; school must participate and have an open call.",
+      "show_to_user": false,
+      "reliability_note": "Secondary summary. UniFAST MC 02 s. 2026 text NOT read. Treat every CHED condition derived from it as provisional."
+    },
+    {
+      "source_id": "SRC_SPES_RA10917",
+      "title": "Republic Act No. 10917 (expanded SPES)",
+      "issuer": "Republic of the Philippines (Senate)",
+      "source_type": "official_legal_text",
+      "url": "https://legacy.senate.gov.ph/republic_acts/ra%2010917.pdf",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DOLE_SPES"
+      ],
+      "covers": "Covers poor but deserving students, out-of-school youth, and dependents of displaced workers intending to enroll; ages 15-30; parents' combined income plus own income not above the annual regional poverty threshold for a family of six.",
+      "show_to_user": true,
+      "reliability_note": "Statute text (search excerpt). Authoritative for age and income criteria."
+    },
+    {
+      "source_id": "SRC_SPES_DEPED_2025",
+      "title": "DepEd guidelines on SPES 2025",
+      "issuer": "DepEd",
+      "source_type": "official_government",
+      "url": "https://www.deped.gov.ph/2025/03/03/guidelines-on-the-implementation-of-the-special-program-for-employment-of-students-spes-2025/",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DOLE_SPES"
+      ],
+      "covers": "Implementation qualifications include combined annual income not above the regional poverty threshold for a family of six. DepEd-run intake for its learners.",
+      "show_to_user": true,
+      "reliability_note": "Official DepEd page; covers DepEd learners. PESO intake applies to others."
+    },
+    {
+      "source_id": "SRC_RFFA_RCEF_PAGE",
+      "title": "RCEF - Rice Farmers Financial Assistance (DA)",
+      "issuer": "Department of Agriculture",
+      "source_type": "official_government",
+      "url": "https://rcef.da.gov.ph/rcef-rice-farmers-financial-assistance-rcef-rffa",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DA_RFFA"
+      ],
+      "covers": "Eligible: registered in the RSBSA and farming rice area of 2.0 hectares and below; prioritisation tiers by prior assistance received. Basis: Rice Tariffication Law.",
+      "show_to_user": true,
+      "reliability_note": "Official DA page."
+    },
+    {
+      "source_id": "SRC_RFFA_RCEF_QUALIFICATION",
+      "title": "RCEF-RFFA qualifications (DA)",
+      "issuer": "Department of Agriculture",
+      "source_type": "official_government",
+      "url": "https://rcef.da.gov.ph/?p=3434",
+      "retrieved": "2026-11-30",
+      "supports": [
+        "DA_RFFA"
+      ],
+      "covers": "Registered in the updated RSBSA and total cumulative rice area declared in RSBSA not above two hectares.",
+      "show_to_user": true,
+      "reliability_note": "Official DA page."
+    }
+  ]
+}
