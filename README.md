@@ -140,20 +140,74 @@ Additional validation and evaluation scripts are available in the `evaluation/` 
 ```text
 DS170_FINALPROJECT/
 ├── app.py
-├── attribute_extractor.py
-├── intent_classifier.py
-├── nlp_eval.py
-├── preprocessing.py
+├── requirements.txt
+├── README.md
+│
 ├── data/
+│   ├── attributes.json
+│   ├── heldout_cases.json
+│   ├── rules.json
+│   ├── services.json
+│   ├── sources.json
+│   ├── test_cases.json
+│   ├── test_cases_corrected.json
+│   └── training_data.csv
+│
 ├── evaluation/
+│   ├── __init__.py
+│   ├── baseline.py
+│   ├── evaluate_decisions.py
+│   ├── evaluate_nlp.py
+│   ├── evaluate_rules.py
+│   ├── evaluate_system.py
+│   ├── generate_location_samples.py
+│   ├── screenshots.js
+│   ├── test_app.py
+│   ├── test_inference.py
+│   ├── test_location_office.py
+│   ├── test_response.py
+│   ├── test_translation.py
+│   ├── test_ui.py
+│   ├── ui_smoke.js
+│   ├── validate_rules.py
+│   ├── frozen_results/
+│   └── results/
+│
 ├── inference/
+│   ├── __init__.py
+│   ├── decision_handler.py
+│   ├── fact_manager.py
+│   ├── office_guidance.py
+│   └── rule_engine.py
+│
 ├── nlp/
+│   ├── __init__.py
+│   ├── attribute_extractor.py
+│   ├── intent_classifier.py
+│   ├── nlp_eval.py
+│   └── preprocessing.py
+│
 ├── response/
-├── translation/
-├── templates/
+│   ├── __init__.py
+│   ├── response_generator.py
+│   └── response_templates.py
+│
 ├── static/
+│
+├── templates/
+│   └── index.html
+│
+├── translation/
+│   ├── __init__.py
+│   └── translator.py
+│
 └── PDF REPORTS/
+    ├── AI_Use_Declaration.pdf
+    ├── Contribution_Log.pdf
+    └── Short_Report.pdf
 ```
+
+
 
 ## Disclaimer
 
