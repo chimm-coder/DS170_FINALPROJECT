@@ -135,16 +135,21 @@ Additional validation and evaluation scripts are available in the `evaluation/` 
 
 ## Project Structure
 
-```text
-app.py                  Main Flask application
-data/                   Programs, attributes, rules, sources, and test cases
-nlp/                    Natural language processing modules
-inference/               Fact management, rule engine, and decision handling
-response/                Response generation and templates
-translation/             Optional machine-translation fallback
-evaluation/              Tests, validation scripts, and evaluation results
-templates/                Website HTML
-static/                   CSS and JavaScript files
+DS170_FINALPROJECT/
+├── app.py
+├── attribute_extractor.py
+├── intent_classifier.py
+├── nlp_eval.py
+├── preprocessing.py
+├── data/
+├── evaluation/
+├── inference/
+├── nlp/
+├── response/
+├── translation/
+├── templates/
+├── static/
+└── PDF REPORTS/
 ```
 
 ## Disclaimer
