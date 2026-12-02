@@ -81,14 +81,16 @@ Example request:
 }
 ```
 
-Parameters:
+**Parameters:**
 
 - `message` (required): The user's message. Maximum of 1,000 characters.
 - `language` (optional): Reply language — `en` for English or `ceb` for Bisaya. Defaults to `en`.
 - `choice` (optional): A `service_id` from a previous response, used when selecting one of the suggested programs.
 - `session_id` (optional): The session ID returned by the previous response. Include it to continue a conversation.
 
-The response includes the generated reply, decision status, possible programs, follow-up questions, required documents, application instructions, official sources, and a disclaimer.
+**Response:**
+
+The response returns the chatbot's generated reply (`text`), decision status (`decision_status`), identified assistance programs (`candidate_services`), follow-up questions (`questions`), missing information (`missing_information`), required documents (`required_documents`), application instructions (`application_instructions`), official references (`official_sources`), and disclaimer (`disclaimer`). It also includes the conversation's `session_id` for continuing the interaction.
 
 Possible `decision_status` values:
 
