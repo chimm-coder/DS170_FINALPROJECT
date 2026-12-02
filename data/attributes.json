@@ -1,0 +1,174 @@
+{
+  "attributes": {
+    "is_indigent": {
+      "description": "Applicant belongs to a low-income or indigent family in crisis",
+      "keywords_cebuano": [
+        "indigent", "kabus", "lisod ang kahimtang", "walay kwarta", "walay ikagasto",
+        "walay ikabayad", "ubos ra kita", "walay ikasarang", "kalisod", "pobre"
+      ],
+      "keywords_english": [
+        "indigent", "low-income", "poor", "cannot afford", "no money",
+        "financial hardship", "underprivileged", "destitute"
+      ]
+    },
+    "has_medical_emergency": {
+      "description": "Patient needs financial aid for hospitalization, therapy, or medication",
+      "keywords_cebuano": [
+        "ospital", "na-admit", "tambalanan", "tambal", "reseta", "operahanon",
+        "opera", "dialysis", "hospital bill", "gasto sa tambal", "pasyente", "nasakit"
+      ],
+      "keywords_english": [
+        "hospital", "admitted", "hospital bill", "medicine", "prescription",
+        "surgery", "operation", "dialysis", "medical assistance", "patient", "sick"
+      ]
+    },
+    "has_deceased_dependent": {
+      "description": "Family member has passed away needing burial or funeral help",
+      "keywords_cebuano": [
+        "namatay", "namatyan", "lungon", "punerarya", "haya", "lubong",
+        "minatay", "namatay nga kabanay", "menteryo"
+      ],
+      "keywords_english": [
+        "passed away", "died", "deceased", "burial", "funeral", "casket",
+        "mortuary", "death certificate", "interment"
+      ]
+    },
+    "is_stranded_or_emergency_travel": {
+      "description": "Individual is stranded or needs emergency transit assistance",
+      "keywords_cebuano": [
+        "na-stranded", "nahutdan ug plete", "walay plete pauli", " stranded ",
+        "gusto mouli sa probinsya", "pasahe pauli", "tiket sa barko", "tiket sa bus"
+      ],
+      "keywords_english": [
+        "stranded", "no bus fare", "run out of fare", "travel assistance",
+        "emergency travel", "return home", "transit assistance"
+      ]
+    },
+    "is_displaced_or_underemployed": {
+      "description": "Worker lost their job or is an informal/seasonal wage earner",
+      "keywords_cebuano": [
+        "nawad-an ug trabaho", "natangtang sa trabaho", "walay regular nga trabaho",
+        "adlawan ra ang kita", "kargador", "construction laborer", "displaced worker",
+        "nasirad-an ang gitrabahoan", "walay pangita"
+      ],
+      "keywords_english": [
+        "lost my job", "laid off", "displaced worker", "unemployed", "daily wage",
+        "informal worker", "temporary work", "emergency employment", "out of work"
+      ]
+    },
+    "is_at_least_18_years_old": {
+      "description": "Applicant is of legal adult age",
+      "keywords_cebuano": [
+        "18 anyos", "edad 18", "husto sa edad", "hamtong", "legal age"
+      ],
+      "keywords_english": [
+        "18 years old", "above 18", "adult", "legal age", "at least 18"
+      ]
+    },
+    "is_regular_government_employee": {
+      "description": "DISQUALIFIER: Permanent or regular civil servant",
+      "keywords_cebuano": [
+        "regular nga empleyado sa gobyerno", "permanente sa munisipyo",
+        "kawani sa gobyerno", "kawani sa munisipyo", "kawani", "empleyado sa munisipyo",
+        "permanent gov employee", "permanente"
+      ],
+      "keywords_english": [
+        "government employee", "regular employee of the government",
+        "permanent public servant", "plantilla position", "civil servant"
+      ]
+    },
+    "is_currently_beneficiary_of_4Ps": {
+      "description": "DISQUALIFIER for some emergency cash programs",
+      "keywords_cebuano": [
+        "miyembro sa 4ps", "beneficiary sa 4ps", "pantawid pamilya member"
+      ],
+      "keywords_english": [
+        "4ps beneficiary", "pantawid pamilya member", "active 4ps"
+      ]
+    },
+    "intends_to_start_micro_enterprise": {
+      "description": "Applicant wants to initiate a micro-livelihood or cooperative project",
+      "keywords_cebuano": [
+        "magtukod ug negosyo", "sari-sari store", "puhunan", "gamay nga negosyo",
+        "panginabuhian", "seed capital", "magnegosyo", "pondasyon"
+      ],
+      "keywords_english": [
+        "start a business", "micro-enterprise", "seed capital", "sari-sari store",
+        "start-up capital", "livelihood grant", "business proposal"
+      ]
+    },
+    "is_enrolled_college_student": {
+      "description": "Student enrolled in an undergraduate degree or SUC/HEI program",
+      "keywords_cebuano": [
+        "estudyante sa kolehiyo", "college student", "enrolled sa university",
+        "nag-eskwela sa college", "freshman", "incoming college"
+      ],
+      "keywords_english": [
+        "college student", "enrolled in university", "tertiary student",
+        "undergraduate", "college freshman", "higher education"
+      ]
+    },
+    "already_enjoying_full_scholarship_grant": {
+      "description": "DISQUALIFIER: Student already holds a 100% full government scholarship",
+      "keywords_cebuano": [
+        "full scholar na ko", "dost scholar", "aduna nay full scholarship",
+        "dili na mobayad tuition kay full scholar"
+      ],
+      "keywords_english": [
+        "full scholar", "already have a full scholarship", "dost scholarship with stipend",
+        "full government grant recipient"
+      ]
+    },
+    "is_student_or_out_of_school_youth": {
+      "description": "Youth currently enrolled or OSY intending to enroll",
+      "keywords_cebuano": [
+        "estudyante", "out of school youth", "osy", "nag-eskwela", "mag-aaral"
+      ],
+      "keywords_english": [
+        "student", "out of school youth", "youth", "enrolled pupil"
+      ]
+    },
+    "age_between_15_and_30": {
+      "description": "Age eligibility bracket for SPES",
+      "keywords_cebuano": [
+        "15 anyos", "16 anyos", "17 anyos", "18 anyos", "19 anyos", "20 anyos",
+        "21 anyos", "22 anyos", "23 anyos", "24 anyos", "25 anyos", "batan-on"
+      ],
+      "keywords_english": [
+        "15 years old", "16 years old", "17 years old", "18 years old", "19 years old",
+        "20 years old", "21 years old", "22 years old", "23 years old", "24 years old", "youth"
+      ]
+    },
+    "is_registered_in_RSBSA": {
+      "description": "Farmer or fisherfolk officially registered in the RSBSA registry",
+      "keywords_cebuano": [
+        "nakalista sa rsbsa", "rehistrado sa rsbsa", "naay rsbsa stub", "mag-uuma sa rsbsa",
+        "interventions monitoring card", "imc card"
+      ],
+      "keywords_english": [
+        "registered in rsbsa", "rsbsa registered", "rsbsa stub", "da rsbsa registry",
+        "interventions monitoring card"
+      ]
+    },
+    "tills_two_hectares_or_less": {
+      "description": "Smallholder farmer cultivating two hectares or less",
+      "keywords_cebuano": [
+        "usa ka ektarya", "usa ra ka ektarya", "duha ka ektarya", "duha ra ka ektarya",
+        "gamay nga uma", "dili molapas sa 2 ka ektarya", "1 hectare", "2 hectares",
+        "tunga sa ektarya", "ektarya"
+      ],
+      "keywords_english": [
+        "one hectare", "two hectares", "2 hectares or less", "small landholding",
+        "small rice plot", "less than 2 hectares"
+      ]
+    }
+  },
+  "location_routing": {
+    "REGION_IX": ["zamboanga", "pagadian", "dipolog", "dapitan", "isabela city", "ipil", "zamboanga del sur", "zamboanga del norte", "zamboanga sibugay"],
+    "REGION_X": ["cagayan de oro", "cdo", "iligan", "bukidnon", "malaybalay", "valencia", "ozamiz", "tangub", "oroquieta", "misamis oriental", "misamis occidental", "camiguin"],
+    "REGION_XI": ["davao", "davao city", "tagum", "panabo", "samal", "digos", "mati", "davao del norte", "davao del sur", "davao oriental", "davao de oro", "davao occidental"],
+    "REGION_XII": ["general santos", "gensan", "koronadal", "marbel", "kidapawan", "tacurong", "south cotabato", "cotabato province", "sultan kudarat", "sarangani", "midsayap", "polomolok"],
+    "CARAGA": ["butuan", "surigao", "surigao city", "bislig", "tandag", "cabadbaran", "agusan del norte", "agusan del del sur", "surigao del norte", "surigao del sur", "dinagat"],
+    "BARMM": ["marawi", "cotabato city", "sulu", "basilan", "tawi-tawi", "maguindanao", "lamitan", "jolo", "bongao", "barmm"]
+  }
+}
