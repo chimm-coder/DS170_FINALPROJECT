@@ -135,6 +135,7 @@ Additional validation and evaluation scripts are available in the `evaluation/` 
 
 ## Project Structure
 
+```text
 DS170_FINALPROJECT/
 ├── app.py
 ├── attribute_extractor.py
